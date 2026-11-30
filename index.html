@@ -3,524 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>et-studio Homepage</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <title>Advendskalender|et-studio</title>
     <style>
-        /* Allgemeine Stile */
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: "Amazon Ember", Arial, sans-serif;
-            background-color: #eaeded;
-            color: #0f1111;
-        }
-
-        /* Navigationsleiste (Amazon-Style) */
-        .navbar {
-            background-color: #131921;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            gap: 25px;
-        }
-
-        /* Zweifarbiges Logo im Amazon-Style */
-        .logo {
-            color: #ffffff; /* et- bleibt weiß */
-            font-size: 22px;
-            font-weight: 700;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            letter-spacing: 0.5px;
-        }
-
-        .logo span {
-            color: #ff9900; /* studio wird amazon-orange */
-        }
-
-        /* Neuer Button neben dem Logo über et-studio */
-        .header-info-btn {
-            background-color: transparent;
-            color: #ffffff;
-            border: 1px solid #ffffff;
-            border-radius: 4px;
-            padding: 6px 12px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.2s;
-        }
-
-        .header-info-btn:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-
-        /* Hauptbereich */
-        .main-content {
-            max-width: 1500px;
-            margin: 0 auto;
-            padding: 0 20px 40px 20px;
-        }
-
-        /* Hero Banner */
-        .hero-banner {
-            width: 100%;
-            height: 220px;
-            background: linear-gradient(to bottom, #8cc6ff, #eaeded);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 0 0 4px 4px;
-            margin-bottom: -30px; /* Lässt die Produkte ins Banner rücken */
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-text {
-            text-align: center;
-        }
-
-        .hero-text h1 {
-            margin: 0;
-            font-size: 32px;
-            color: #131921;
-        }
-
-        /* Produkt Grid */
-        .product-grid {
-            position: relative;
-            z-index: 2;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 20px;
-            justify-items: center;
-            padding-bottom: 40px;
-        }
-
-        /* Produkt-Karte */
-        .amazon-product-button {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            max-width: 260px;
-            padding: 15px;
-            border: 1px solid #e7e7e7;
-            border-radius: 4px;
-            background-color: #ffffff;
-            cursor: pointer;
-            text-decoration: none;
-            color: #0f1111;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-sizing: border-box;
-        }
-
-        .amazon-product-button:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            transform: translateY(-2px);
-        }
-
-        .product-image-container {
-            width: 100%;
-            height: 180px;
+       body{
+        font-family: "Comic Sans", serif;
+        font-weight: 400;
+        font-style: normal;
+        background: red;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+        
+       }
+       .door{
+            background: brown;
+            height: 100px;
+            width:100px;
+            margin:10px;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 10px;
-            background-color: #f7f7f7;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .product-image-container img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-
-        .product-title {
-            font-size: 14px;
-            line-height: 1.4;
-            font-weight: 500;
-            margin: 0 0 8px 0;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            height: 58px;
-        }
-
-        .product-price {
-            font-size: 21px;
-            font-weight: 700;
-            color: #0F1111;
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 12px;
-        }
-
-        .price-currency {
-            font-size: 12px;
-            margin-right: 2px;
-            margin-top: 2px;
-        }
-
-        .amazon-action-btn {
-            background: #ffd814;
-            border: 1px solid #fcd200;
-            border-radius: 20px;
-            padding: 8px 10px;
-            text-align: center;
-            font-size: 13px;
-            font-weight: 500;
-            box-shadow: 0 2px 5px 0 rgba(213,217,217,.5);
-            margin-top: auto;
-        }
-
-        .amazon-product-button:hover .amazon-action-btn {
-            background: #f7ca00;
-            border-color: #f2c200;
-        }
-
-        /* NEU: Gelbe News-Box im Amazon-Style */
-        .news-container {
-            background-color: #fff9e6;
-            border: 1px solid #fcd200;
-            border-radius: 4px;
-            padding: 20px;
-            margin: 20px auto;
-            max-width: 800px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        }
-
-        .news-container h2 {
-            margin-top: 0;
-            font-size: 18px;
-            color: #c45500;
-            font-weight: 700;
-        }
-
-        .news-container p {
-            margin: 5px 0 0 0;
-            font-size: 14px;
-            line-height: 1.5;
-            color: #131921;
-        }
-
-        /* Info-Link Bereich unter den Spielen */
-        .ios-info-container {
-            text-align: center;
-            margin-top: 10px;
-            padding: 20px;
-            background-color: #ffffff;
-            border: 1px solid #e7e7e7;
-            border-radius: 4px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .ios-info-link {
-            color: #007185;
-            font-size: 16px;
+            font-size: 26px;
             font-weight: bold;
-            text-decoration: none;
+            cursor: pointer;
+            transition: 225ms ease-in-out;
+            padding: 8px;
+
         }
-
-        .ios-info-link:hover {
-            color: #c45500;
-            text-decoration: underline;
+        .door:hover{
+            background-color: aqua;
+            transform: scale(1.1);
+            transition: 500ms ease-in-out;
         }
-/* Responsive Navigation */
-.navbar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 20px;
-    min-width: 0;
+        .snowflake {
+            color: #fff;
+            font-size: 1em;
+            font-family: Arial, sans-serif;
+            text-shadow: 0 0 5px #000;
 }
-.nav-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-    flex: 1;
-    min-width: 0;
-}
+        .snowflake,.snowflake .inner{animation-iteration-count:infinite;animation-play-state:running}@keyframes snowflakes-fall{0%{transform:translateY(0)}100%{transform:translateY(110vh)}}@keyframes snowflakes-shake{0%,100%{transform:translateX(0)}50%{transform:translateX(80px)}}.snowflake{position:fixed;top:-10%;z-index:9999;-webkit-user-select:none;user-select:none;cursor:default;pointer-events:none;animation-name:snowflakes-shake;animation-duration:3s;animation-timing-function:ease-in-out}.snowflake .inner{animation-duration:10s;animation-name:snowflakes-fall;animation-timing-function:linear}.snowflake:nth-of-type(0){left:1%;animation-delay:0s}.snowflake:nth-of-type(0) .inner{animation-delay:0s}.snowflake:first-of-type{left:10%;animation-delay:1s}.snowflake:first-of-type .inner,.snowflake:nth-of-type(8) .inner{animation-delay:1s}.snowflake:nth-of-type(2){left:20%;animation-delay:.5s}.snowflake:nth-of-type(2) .inner,.snowflake:nth-of-type(6) .inner{animation-delay:6s}.snowflake:nth-of-type(3){left:30%;animation-delay:2s}.snowflake:nth-of-type(11) .inner,.snowflake:nth-of-type(3) .inner{animation-delay:4s}.snowflake:nth-of-type(4){left:40%;animation-delay:2s}.snowflake:nth-of-type(10) .inner,.snowflake:nth-of-type(4) .inner{animation-delay:2s}.snowflake:nth-of-type(5){left:50%;animation-delay:3s}.snowflake:nth-of-type(5) .inner{animation-delay:8s}.snowflake:nth-of-type(6){left:60%;animation-delay:2s}.snowflake:nth-of-type(7){left:70%;animation-delay:1s}.snowflake:nth-of-type(7) .inner{animation-delay:2.5s}.snowflake:nth-of-type(8){left:80%;animation-delay:0s}.snowflake:nth-of-type(9){left:90%;animation-delay:1.5s}.snowflake:nth-of-type(9) .inner{animation-delay:3s}.snowflake:nth-of-type(10){left:25%;animation-delay:0s}.snowflake:nth-of-type(11){left:65%;animation-delay:2.5s}
 
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: max-content;
-    flex: 0 0 auto;
-}
-
-.nav-links .header-info-btn,
-.more-menu .header-info-btn {
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.more-wrap {
-    position: relative;
-    flex-shrink: 0;
-}
-
-.more-button {
-    background: #ff9900;
-    color: #131921;
-    border: 0;
-    border-radius: 5px;
-    padding: 8px 13px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.more-button:hover {
-    background: #ffad32;
-}
-
-.more-menu {
-    position: absolute;
-    top: calc(100% + 9px);
-    right: 0;
-    z-index: 1000;
-    min-width: 190px;
-    padding: 8px;
-    background: #131921;
-    border: 1px solid #394353;
-    border-radius: 8px;
-    box-shadow: 0 6px 20px rgba(0,0,0,.3);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.more-menu[hidden],
-.more-wrap[hidden] {
-    display: none !important;
-}
-
-.more-menu .header-info-btn {
-    display: block;
-    text-align: left;
-    padding: 10px 12px;
-}
-
-@media (max-width: 500px) {
-    .navbar {
-        padding: 10px 12px;
-        gap: 10px;
-    }
-
-    .logo {
-        font-size: 19px;
-    }
-
-    .more-button {
-        padding: 9px 12px;
-    }
-}
     </style>
 </head>
 <body>
-
-    <!-- Obere Navigation -->
-<header>
-    <div class="navbar">
-        <a href="#" class="logo">et-<span>studio</span></a>
-
-        <nav class="nav-actions" id="navActions">
-            <div class="nav-links" id="navLinks">
-                <a href="bewertung.html" class="header-info-btn">
-                    Spiele bewerten
-                </a>
-
-                <a href="ueber.html" class="header-info-btn">
-                    Über et-studio
-                </a>
-
-                <a href="kochbuch.html" class="header-info-btn">
-                    🍓 Kochbuch
-                </a>
-
-                <a href="et-tools.html" class="header-info-btn">
-                    et-tools
-                </a>
-                <a href="et-iq-prototyp-v2.html" class="header-info-btn">
-                    et-iqtest
-                </a>
-            </div>
-            
-
-            <div class="more-wrap" id="moreWrap" hidden>
-                <button class="more-button" id="moreButton"
-                        aria-expanded="false" aria-controls="moreMenu">
-                    Mehr ▾
-                </button>
-
-                <div class="more-menu" id="moreMenu" hidden></div>
-            </div>
-        </nav>
+    <h1>Advendskalender</h1>
+    <h2>Galaxy Run</h2>
+    <h3>Alles einlösbar unter Shop und dann auf Geschenk klicken!</h3>
+    <div class="door" onclick="door1(this)">1</div>
+    <div class="door" onclick="door2(this)">2</div>
+    <div class="door" onclick="door3(this)">3</div>
+    <div class="door"onclick="door4(this)">4</div>
+    <div class="door"onclick="door5(this)">5</div>
+    <div class="door"onclick="door6(this)">6</div>
+    <div class="door"onclick="door7(this)">7</div>
+    <div class="door"onclick="door8(this)">8</div>
+    <div class="door"onclick="door9(this)">9</div>
+    <div class="door"onclick="door10(this)">10</div>
+    <div class="door"onclick="door11(this)">11</div>
+    <div class="door"onclick="door12(this)">12</div>
+    <div class="door"onclick="door13(this)">13</div>
+    <div class="door"onclick="door14(this)">14</div>
+    <div class="door"onclick="door15(this)">15</div>
+    <div class="door"onclick="door16(this)">16</div>
+    <div class="door"onclick="door17(this)">17</div>
+    <div class="door"onclick="door18(this)">18</div>
+    <div class="door"onclick="door19(this)">19</div>
+    <div class="door"onclick="door20(this)">20</div>
+    <div class="door"onclick="door21(this)">21</div>
+    <div class="door"onclick="door22(this)">22</div>
+    <div class="door"onclick="door23(this)">23</div>
+    <div class="door"onclick="door24(this)">24</div>
+    <div class="snowflakes" aria-hidden="true">
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
     </div>
-</header>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+    <div class="inner">❅</div>
+  </div>
+  <div class="snowflake">
+        <div class="inner">❅</div>
+  </div>
+</div>
+    
+<script src="script.js"></script>
 
-    <!-- Hauptinhalt -->
-    <main class="main-content">
-        
-        <!-- Großes Willkommens-Banner -->
-        <div class="hero-banner">
-            <div class="hero-text">
-                <h1>Willkommen bei et-studio</h1>
-                <p>Entdecke die besten Spiele und Projekte an einem Ort.</p>
-            </div>
-        </div>
 
-        <!-- Hier kommen die Produktkarten rein -->
-        <div class="product-grid">
-
-            <!-- Produkt 1 -->
-            <a href="spiel1.html" class="amazon-product-button">
-                <div class="product-image-container">
-                    <img src="https://img.itch.zone/aW1nLzMxNTgzOTA5LnBuZw==/315x250%23c/2qZmts.png" alt="Spiel 1">
-                </div>
-                <h3 class="product-title">Galaxy Run – Ein cooles Raumschiff Spiel für groß und klein.</h3>
-                <div class="product-price"><span class="price-currency">€</span>free</div>
-                <div class="amazon-action-btn">Jetzt spielen</div>
-            </a>
-            
-            <!-- Produkt 2 -->
-            <a href="Superheldenspiel.html" class="amazon-product-button">
-                <div class="product-image-container">
-                    <img src="" alt="Spiel 2: KI generiert! Achtung! Kleines experiement!">
-                </div>
-                <h3 class="product-title">Cyber Showdown – Ein cooles Superhelden Spiel! Und das im Browser! Versuche den Boss zu besiegen.</h3>
-                <div class="product-price"><span class="price-currency">€</span>free</div>
-                <div class="amazon-action-btn">Jetzt spielen</div>
-            </a>
-        </div>
-
-        <!-- NEU: Gelber Kasten für News -->
-        <div class="news-container">
-            <h2>Aktuelle News & Updates</h2>
-            <p>BALD!!! Es ist bald schon Weihnachten! Und natürlich gibt es dazu ein Update. Mit diesem Update kannst du Codes im Spiel einlösen! Dazu gibt es einen Advents Kalender wo man alle diese Codes finden kann! </p>
-        </div>
-
-        <!-- Bereich unter allen Spielen für den speziellen Link -->
-        <div class="ios-info-container">
-            <a href="ios.html" class="ios-info-link">
-                Wieso gibt es kein iOS?
-            </a>
-        </div>
-                <div class="ios-info-container">
-            <a href="https://www.youtube.com/@et-studio14" target="_blank" class="ios-info-link">
-                Youtube! ET-Studio
-            </a>
-        </div>
-
-    </main>
-<script>
-const navActions = document.getElementById("navActions");
-const navLinks = document.getElementById("navLinks");
-const moreWrap = document.getElementById("moreWrap");
-const moreButton = document.getElementById("moreButton");
-const moreMenu = document.getElementById("moreMenu");
-
-const navItems = [...navLinks.querySelectorAll("a")];
-
-function updateNavigation() {
-    // Alle Links zunächst wieder in die normale Zeile legen
-    navItems.forEach(link => navLinks.appendChild(link));
-
-    moreMenu.hidden = true;
-    moreWrap.hidden = false;
-
-    navLinks.style.width = "max-content";
-    navLinks.style.flex = "0 0 auto";
-
-    const gap = parseFloat(getComputedStyle(navLinks).gap) || 0;
-    const moreGap = parseFloat(getComputedStyle(navActions).gap) || 0;
-
-    const available = navActions.clientWidth;
-    const moreWidth = moreButton.offsetWidth;
-
-    const widths = navItems.map(link => link.offsetWidth);
-
-    const totalWidth =
-        widths.reduce((sum, width) => sum + width, 0) +
-        gap * Math.max(0, navItems.length - 1);
-
-    // Wenn alles passt, kein Mehr-Menü anzeigen
-    if (totalWidth <= available) {
-        moreWrap.hidden = true;
-        navLinks.style.width = "auto";
-        navLinks.style.flex = "0 1 auto";
-        return;
-    }
-
-    // Platz für den Mehr-Button reservieren
-    const budget = Math.max(0, available - moreWidth - moreGap);
-
-    let used = 0;
-    let fitCount = 0;
-
-    for (let i = 0; i < widths.length; i++) {
-        const nextWidth = widths[i] + (fitCount > 0 ? gap : 0);
-
-        if (used + nextWidth <= budget) {
-            used += nextWidth;
-            fitCount++;
-        } else {
-            break;
-        }
-    }
-
-    // Überzählige Buttons ins Dropdown verschieben
-    navItems.slice(fitCount).forEach(link => {
-        moreMenu.appendChild(link);
-    });
-
-    navLinks.style.width = "auto";
-    navLinks.style.flex = "0 1 auto";
-
-    moreWrap.hidden = fitCount === navItems.length;
-}
-
-moreButton.addEventListener("click", () => {
-    const isOpen = !moreMenu.hidden;
-    moreMenu.hidden = isOpen;
-    moreButton.setAttribute("aria-expanded", String(!isOpen));
-});
-
-document.addEventListener("click", event => {
-    if (!moreWrap.contains(event.target)) {
-        moreMenu.hidden = true;
-        moreButton.setAttribute("aria-expanded", "false");
-    }
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        moreMenu.hidden = true;
-        moreButton.setAttribute("aria-expanded", "false");
-    }
-});
-
-const observer = new ResizeObserver(updateNavigation);
-observer.observe(navActions);
-
-window.addEventListener("load", updateNavigation);
-window.addEventListener("resize", updateNavigation);
-
-updateNavigation();
-</script>
-
-</body>
-</html>
 
 </body>
 </html>
